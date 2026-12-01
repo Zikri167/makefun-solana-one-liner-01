@@ -1,16 +1,7 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import * as fs from "node:fs";
 
-const LINE =
-  "Send five dollars home for dinner and five dollars lands for dinner — that's Solana.";
+const line: string =
+  "Faster than a blink, cheaper than a cent: Solana settles in 0.4 seconds, on one network for everyone, everywhere.";
 
-if (LINE.length < 1 || LINE.length > 200) {
-  throw new Error("entry must be 1-200 characters");
-}
-if (LINE.includes("\n") || LINE.includes("\r") || LINE.trim().length === 0) {
-  throw new Error("entry must be a single non-blank line");
-}
-
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), LINE, "utf8");
+fs.mkdirSync("/output", { recursive: true });
+fs.writeFileSync("/output/entry.txt", line, "utf8");
